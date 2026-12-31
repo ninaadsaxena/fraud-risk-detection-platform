@@ -1,0 +1,354 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "4b021e2e5c7c3b05de94",
+  "position": {
+    "x": 48,
+    "y": 256,
+    "z": 4000,
+    "height": 776,
+    "width": 1824,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_alerts"
+                    }
+                  },
+                  "Property": "txn_id"
+                }
+              },
+              "queryRef": "fact_alerts.txn_id",
+              "nativeQueryRef": "txn_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_alerts"
+                    }
+                  },
+                  "Property": "step"
+                }
+              },
+              "queryRef": "Sum(fact_alerts.step)",
+              "nativeQueryRef": "step"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_alerts"
+                    }
+                  },
+                  "Property": "type_name"
+                }
+              },
+              "queryRef": "fact_alerts.type_name",
+              "nativeQueryRef": "type_name"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fact_alerts"
+                        }
+                      },
+                      "Property": "amount"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(fact_alerts.amount)",
+              "nativeQueryRef": "Sum of amount"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fact_alerts"
+                        }
+                      },
+                      "Property": "fraud_score"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(fact_alerts.fraud_score)",
+              "nativeQueryRef": "Sum of fraud_score"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fact_alerts"
+                        }
+                      },
+                      "Property": "is_fraud"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(fact_alerts.is_fraud)",
+              "nativeQueryRef": "Sum of is_fraud"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_alerts"
+                    }
+                  },
+                  "Property": "reason_1"
+                }
+              },
+              "queryRef": "fact_alerts.reason_1",
+              "nativeQueryRef": "reason_1"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_alerts"
+                    }
+                  },
+                  "Property": "reason_2"
+                }
+              },
+              "queryRef": "fact_alerts.reason_2",
+              "nativeQueryRef": "reason_2"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_alerts"
+                    }
+                  },
+                  "Property": "reason_3"
+                }
+              },
+              "queryRef": "fact_alerts.reason_3",
+              "nativeQueryRef": "reason_3"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "fact_alerts"
+                      }
+                    },
+                    "Property": "fraud_score"
+                  }
+                },
+                "Function": 0
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Alert Queue (right-click a row to drill through to Alert Detail)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "06651ff0ab4176e9bc0a",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_alerts"
+              }
+            },
+            "Property": "txn_id"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "b9f4e0c9956079b4367d",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_alerts"
+              }
+            },
+            "Property": "step"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "617ca8505ce7400db084",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_alerts"
+              }
+            },
+            "Property": "type_name"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "5eada608266c28976665",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_alerts"
+                  }
+                },
+                "Property": "amount"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "59dd065b6deb3b7611d3",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_alerts"
+                  }
+                },
+                "Property": "fraud_score"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "9ed18ecd28e1b57059e7",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_alerts"
+                  }
+                },
+                "Property": "is_fraud"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "e64fd866cd7792c9d768",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_alerts"
+              }
+            },
+            "Property": "reason_1"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "ea5693bd7ebc6b03b2cc",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_alerts"
+              }
+            },
+            "Property": "reason_2"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "9d882c0705820b1d04b0",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_alerts"
+              }
+            },
+            "Property": "reason_3"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

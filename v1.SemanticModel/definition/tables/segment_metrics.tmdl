@@ -1,0 +1,86 @@
+table segment_metrics
+	lineageTag: 8f6e0fb9-cd65-41f6-93a4-b66df2b67990
+
+	column segment_type
+		dataType: string
+		lineageTag: 752d6975-b7de-4110-a94d-0c920233693b
+		summarizeBy: none
+		sourceColumn: segment_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column segment
+		dataType: string
+		lineageTag: 0e415afd-5e5f-4508-b15f-75d3f9f60df8
+		summarizeBy: none
+		sourceColumn: segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column n
+		dataType: int64
+		formatString: 0
+		lineageTag: 8ce053f8-e20c-4f68-8afe-37dac4205f3d
+		summarizeBy: sum
+		sourceColumn: n
+
+		annotation SummarizationSetBy = Automatic
+
+	column fraud_count
+		dataType: int64
+		formatString: 0
+		lineageTag: e771c1c7-f53d-48c4-9af3-bf0d7cdc4e39
+		summarizeBy: sum
+		sourceColumn: fraud_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column alerts
+		dataType: int64
+		formatString: 0
+		lineageTag: 347a1f69-f257-4f62-b338-82ef1487570c
+		summarizeBy: sum
+		sourceColumn: alerts
+
+		annotation SummarizationSetBy = Automatic
+
+	column tp
+		dataType: int64
+		formatString: 0
+		lineageTag: aa4303e6-f023-4732-baab-2795da0bbf67
+		summarizeBy: sum
+		sourceColumn: tp
+
+		annotation SummarizationSetBy = Automatic
+
+	column precision_val
+		dataType: double
+		lineageTag: 2bdffb77-952d-498f-bd01-ff098ce4fbcc
+		summarizeBy: sum
+		sourceColumn: precision_val
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column recall_val
+		dataType: double
+		lineageTag: 60f837e8-8ddb-4bb5-82df-3699f28eed9a
+		summarizeBy: sum
+		sourceColumn: recall_val
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition segment_metrics = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("127.0.0.1,1433", "frpdb"),
+				    dbo_segment_metrics = Source{[Schema="dbo",Item="segment_metrics"]}[Data]
+				in
+				    dbo_segment_metrics
+
+	annotation PBI_ResultType = Table
+

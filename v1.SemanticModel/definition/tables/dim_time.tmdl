@@ -1,0 +1,49 @@
+table dim_time
+	lineageTag: 3a79fed1-b637-40f8-a355-a41967d9b392
+
+	column step
+		dataType: int64
+		formatString: 0
+		lineageTag: 3331bb0c-63b9-4509-a292-2c50e2ae0c7f
+		summarizeBy: none
+		sourceColumn: step
+
+		annotation SummarizationSetBy = Automatic
+
+	column day
+		dataType: int64
+		formatString: 0
+		lineageTag: 2f0e9908-b4aa-40e3-aeac-1c6d9bb1b594
+		summarizeBy: none
+		sourceColumn: day
+
+		annotation SummarizationSetBy = Automatic
+
+	column hour
+		dataType: int64
+		formatString: 0
+		lineageTag: f0346bce-e4f0-4ccc-ba81-2a0efc3beb24
+		summarizeBy: none
+		sourceColumn: hour
+
+		annotation SummarizationSetBy = Automatic
+
+	column part_of_day
+		dataType: string
+		lineageTag: 3ab7660e-0081-4af3-acf0-9e5341a84383
+		summarizeBy: none
+		sourceColumn: part_of_day
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_time = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("127.0.0.1,1433", "frpdb"),
+				    dbo_dim_time = Source{[Schema="dbo",Item="dim_time"]}[Data]
+				in
+				    dbo_dim_time
+
+	annotation PBI_ResultType = Table
+

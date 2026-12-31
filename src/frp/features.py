@@ -5,9 +5,15 @@ import pandas as pd
 from . import config
 
 TYPES = ["PAYMENT", "TRANSFER", "CASH_OUT", "DEBIT", "CASH_IN"]
-# These two features exploit simulator bookkeeping artefacts and are known to make PaySim
-# look easier than reality. "conservative" drops them so you can report both honestly.
-BALANCE_ERROR_FEATURES = ["orig_balance_error", "dest_balance_error"]
+# The PaySim dataset page says fraudulent transactions are cancelled, so the four balance
+# columns (old/new balance of origin and destination) must not be used for fraud detection:
+# they encode the outcome. "strict" (the default) therefore uses NO balance-derived features.
+# "full" keeps them and exists only to show how much they inflate results (a leakage demo).
+BALANCE_DERIVED_FEATURES = [
+    "orig_balance_before", "dest_balance_before", "orig_emptied",
+    "orig_balance_error", "dest_balance_error",
+]
+FEATURE_SETS = ("strict", "full")
 
 
 def load_model_frame() -> pd.DataFrame:
@@ -16,7 +22,7 @@ def load_model_frame() -> pd.DataFrame:
     return fact.merge(dim_type, on="type_id", how="left")
 
 
-def build_features(df: pd.DataFrame, feature_set: str = "full") -> pd.DataFrame:
+def build_features(df: pd.DataFrame, feature_set: str = "strict") -> pd.DataFrame:
     X = pd.DataFrame(index=df.index)
     X["amount"] = df["amount"]
     X["log_amount"] = np.log1p(df["amount"])
@@ -29,10 +35,10 @@ def build_features(df: pd.DataFrame, feature_set: str = "full") -> pd.DataFrame:
     X["dest_balance_error"] = df["oldbalance_dest"] + df["amount"] - df["newbalance_dest"]
     for t in TYPES:
         X[f"type_{t}"] = (df["type_name"] == t).astype(int)
-    if feature_set == "conservative":
-        X = X.drop(columns=BALANCE_ERROR_FEATURES)
+    if feature_set == "strict":
+        X = X.drop(columns=BALANCE_DERIVED_FEATURES)
     elif feature_set != "full":
-        raise ValueError("feature_set must be 'full' or 'conservative'")
+        raise ValueError("feature_set must be 'strict' or 'full'")
     return X
 
 

@@ -12,7 +12,7 @@ from . import config
 from .features import alert_cost, build_features, load_model_frame, time_split
 
 
-def run(feature_set: str = "full") -> dict:
+def run(feature_set: str = "strict") -> dict:
     df = load_model_frame()
     tr, va, te, cuts = time_split(df)
     X = build_features(df, feature_set)
@@ -66,5 +66,5 @@ def run(feature_set: str = "full") -> dict:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--feature-set", choices=["full", "conservative"], default="full")
+    ap.add_argument("--feature-set", choices=["strict", "full"], default="strict")
     run(ap.parse_args().feature_set)

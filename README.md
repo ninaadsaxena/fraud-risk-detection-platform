@@ -1,10 +1,8 @@
 # Explainable Fraud Risk Platform (Azure + Power BI)
 
 An end-to-end fraud analytics project: a validated data pipeline, a cost-aware fraud model with
-per-alert explanations, an Azure SQL serving layer, and a Power BI dashboard for triage.
+per-alert explanations, an Azure SQL / T-SQL serving layer, and a Power BI dashboard for triage.
 Built to show data engineering, ML, BI and responsible-AI documentation in one repository.
-
-> **Status:** fill in the "Results" section after your real run. Everything below marked `[ ]` is yours to complete.
 
 ## Business problem
 A payments team can only investigate so many alerts. Missing a fraud costs its amount; each alert costs
@@ -66,11 +64,29 @@ python -m frp.run_all --feature-set full --upload     # comparison only; do NOT 
 | Feature set | PR-AUC | Precision @ threshold | Recall @ threshold | Cost with model | Cost without model |
 |---|---|---|---|---|---|
 | strict / conservative (headline) | 0.229 | 0.032 | 0.857 | $104,014,914 | $6,323,046,615 |
-| full (leaky, comparison only) | [ ] | [ ] | [ ] | [ ] | [ ] |
+| full (leaky, comparison only) | 0.746 | 0.762 | 0.966 | $649,138,742 | $6,323,046,615 |
 
-> **Run details:** 6,362,620 rows ingested (0 rejected); time-based split — train 4,463,587 / val 980,416 / test 918,617; 4,006 frauds in test set; threshold = 0.02 (cost-optimised on val); ROC-AUC = 0.945; 50,000 alerts raised. Trained 2026-10-04.
+> **Run details:** 6,362,620 rows ingested (0 rejected); time-based split — train 4,463,587 / val 980,416 / test 918,617; 4,006 frauds in test set; `strict` threshold = 0.02 (cost-optimised on val, ROC-AUC = 0.945, 50,000 alerts); `full` threshold = 0.34 (ROC-AUC = 0.971, 5,078 alerts).
+>
+> **Local Azure emulation:** Storage upload (`azure-storage-blob`) and T-SQL serving (`9` tables + `2` views, `918,617` test-period transactions) were verified locally at $0 using [docker-compose.yml](docker-compose.yml) (Floci AZ + SQL Server 2022). See [docs/azure_setup.md](docs/azure_setup.md).
 
-Add: dashboard screenshots (`dashboard/`), `docs/figures/shap_global_importance.png`, and a 2-page insight memo.
+### Global SHAP Importance (`strict` headline model)
+![Global SHAP Importance](docs/figures/shap_global_importance.png)
+
+## Power BI Dashboard
+Source project: [v1.pbip](v1.pbip) (with custom theme [dashboard/frp_theme.json](dashboard/frp_theme.json)).
+
+| Executive Overview | Model Performance |
+|---|---|
+| ![Executive Overview](dashboard/01_overview.png) | ![Model Performance](dashboard/02_model_performance.png) |
+
+| Alert Investigation | Segment Analysis |
+|---|---|
+| ![Alert Investigation](dashboard/03_alert_investigation.png) | ![Segment Analysis](dashboard/04_segment_analysis.png) |
+
+| Data Quality |
+|---|
+| ![Data Quality](dashboard/05_data_quality.png) |
 
 ## Limitations
 - Synthetic data: results will not transfer to real payment traffic.

@@ -1,0 +1,16 @@
+relationship 9c354391-362a-428a-8e86-54813991e223
+	fromColumn: fact_transactions.step
+	toColumn: dim_time.step
+
+	annotation PBI_IsFromSource = FS
+
+relationship 15c019a7-6db8-466a-8208-635b4686c245
+	fromColumn: fact_transactions.type_id
+	toColumn: dim_type.type_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 64fe9529-5e72-6045-361a-1b71607f30ed
+	fromColumn: fact_alerts.txn_id
+	toColumn: fact_transactions.txn_id
+

@@ -1,0 +1,58 @@
+table data_quality
+	lineageTag: 748aa6a5-0c12-47b0-a59a-3b707ce8fa61
+
+	column rule
+		dataType: string
+		lineageTag: 4ed4ff7a-d636-4c6c-a5a2-2302519471d1
+		summarizeBy: none
+		sourceColumn: rule
+
+		annotation SummarizationSetBy = Automatic
+
+	column severity
+		dataType: string
+		lineageTag: b51b32dc-a866-4cff-b8c3-15bcd6c6f269
+		summarizeBy: none
+		sourceColumn: severity
+
+		annotation SummarizationSetBy = Automatic
+
+	column rows_flagged
+		dataType: int64
+		formatString: 0
+		lineageTag: ffd153b9-4f7f-4919-bc47-a27aee837737
+		summarizeBy: sum
+		sourceColumn: rows_flagged
+
+		annotation SummarizationSetBy = Automatic
+
+	column share
+		dataType: double
+		lineageTag: 5eaaf9ec-a0b2-4d62-bdbf-eb9159ac2a3f
+		summarizeBy: sum
+		sourceColumn: share
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column rows_in
+		dataType: int64
+		formatString: 0
+		lineageTag: e732aab1-e152-48c0-8ec5-b5a9a56fcb0c
+		summarizeBy: sum
+		sourceColumn: rows_in
+
+		annotation SummarizationSetBy = Automatic
+
+	partition data_quality = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("127.0.0.1,1433", "frpdb"),
+				    dbo_data_quality = Source{[Schema="dbo",Item="data_quality"]}[Data]
+				in
+				    dbo_data_quality
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,93 @@
+table fact_alerts
+	lineageTag: 50769a25-2cbf-4997-a5ff-d1c2dc5ae171
+
+	column txn_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 8ae1b47d-7aee-4c72-b3ad-68f6e874ecc8
+		summarizeBy: none
+		sourceColumn: txn_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column step
+		dataType: int64
+		formatString: 0
+		lineageTag: eb26d5a2-ebb7-417e-9070-e5dee3f959c4
+		summarizeBy: sum
+		sourceColumn: step
+
+		annotation SummarizationSetBy = Automatic
+
+	column type_name
+		dataType: string
+		lineageTag: 3fed2bae-747d-4ab0-b85c-6f9a9292fffa
+		summarizeBy: none
+		sourceColumn: type_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount
+		dataType: double
+		lineageTag: aa024c89-eded-45ce-b10d-cb5581b282b4
+		summarizeBy: sum
+		sourceColumn: amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column fraud_score
+		dataType: double
+		lineageTag: b81b9e98-0210-4424-bed8-9b34f0d0e01c
+		summarizeBy: sum
+		sourceColumn: fraud_score
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_fraud
+		dataType: int64
+		formatString: 0
+		lineageTag: 9418f1cf-d48a-4edd-a6ba-8b55ab9c6fc1
+		summarizeBy: sum
+		sourceColumn: is_fraud
+
+		annotation SummarizationSetBy = Automatic
+
+	column reason_1
+		dataType: string
+		lineageTag: 4d892ed5-e419-4729-821d-a1598ae21797
+		summarizeBy: none
+		sourceColumn: reason_1
+
+		annotation SummarizationSetBy = Automatic
+
+	column reason_2
+		dataType: string
+		lineageTag: 5265e694-39d1-47e4-bead-d6c21f94e46d
+		summarizeBy: none
+		sourceColumn: reason_2
+
+		annotation SummarizationSetBy = Automatic
+
+	column reason_3
+		dataType: string
+		lineageTag: 7fe6f1e6-e23d-4521-9be3-ec92fed0a128
+		summarizeBy: none
+		sourceColumn: reason_3
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_alerts = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("127.0.0.1,1433", "frpdb"),
+				    dbo_fact_alerts = Source{[Schema="dbo",Item="fact_alerts"]}[Data]
+				in
+				    dbo_fact_alerts
+
+	annotation PBI_ResultType = Table
+

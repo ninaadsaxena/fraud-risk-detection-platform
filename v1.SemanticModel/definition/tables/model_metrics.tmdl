@@ -1,0 +1,128 @@
+table model_metrics
+	lineageTag: 92166c96-17ba-4e1d-9b62-0731f63e0d16
+
+	column feature_set
+		dataType: string
+		lineageTag: 4c8c3668-6718-42d5-9230-63a41874eb9a
+		summarizeBy: none
+		sourceColumn: feature_set
+
+		annotation SummarizationSetBy = Automatic
+
+	column test_rows
+		dataType: int64
+		formatString: 0
+		lineageTag: d475f0f5-5854-4b64-8a7a-3f0dfd0d38ba
+		summarizeBy: sum
+		sourceColumn: test_rows
+
+		annotation SummarizationSetBy = Automatic
+
+	column test_fraud
+		dataType: int64
+		formatString: 0
+		lineageTag: 3db1f7cc-0a45-46ac-bbe2-49828b932c6c
+		summarizeBy: sum
+		sourceColumn: test_fraud
+
+		annotation SummarizationSetBy = Automatic
+
+	column pr_auc
+		dataType: double
+		lineageTag: 32619c72-7a90-4a0d-a251-79a69f014c1f
+		summarizeBy: sum
+		sourceColumn: pr_auc
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column roc_auc
+		dataType: double
+		lineageTag: b82bb1e3-9dac-4654-9ffa-a41b6ad1d497
+		summarizeBy: sum
+		sourceColumn: roc_auc
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column threshold
+		dataType: double
+		lineageTag: 8ae95149-b571-457d-88c8-e72f37e7c540
+		summarizeBy: sum
+		sourceColumn: threshold
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column precision_val
+		dataType: double
+		lineageTag: 09fa3763-f6f7-49ac-80d0-3cca1691fa1e
+		summarizeBy: sum
+		sourceColumn: precision_val
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column recall_val
+		dataType: double
+		lineageTag: bb1e7be9-cd60-4658-9291-0e5d7e39b0df
+		summarizeBy: sum
+		sourceColumn: recall_val
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_cost
+		dataType: double
+		lineageTag: a73765ad-f870-40de-8b2d-dccbc40f2f51
+		summarizeBy: sum
+		sourceColumn: total_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cost_no_model
+		dataType: double
+		lineageTag: 0bf495e1-816b-4dff-9ef1-1877bc13ddb0
+		summarizeBy: sum
+		sourceColumn: cost_no_model
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column test_start_step
+		dataType: double
+		lineageTag: 7762111d-62be-4a80-a6d5-86513cc59cca
+		summarizeBy: sum
+		sourceColumn: test_start_step
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column trained_at
+		dataType: string
+		lineageTag: 1a701de8-e29f-4e07-86a7-b8e9e8802eea
+		summarizeBy: none
+		sourceColumn: trained_at
+
+		annotation SummarizationSetBy = Automatic
+
+	partition model_metrics = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("127.0.0.1,1433", "frpdb"),
+				    dbo_model_metrics = Source{[Schema="dbo",Item="model_metrics"]}[Data]
+				in
+				    dbo_model_metrics
+
+	annotation PBI_ResultType = Table
+

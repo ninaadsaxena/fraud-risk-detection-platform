@@ -41,5 +41,5 @@ CREATE TABLE model_metrics (
     test_start_step FLOAT, trained_at VARCHAR(40)
 );
 CREATE TABLE data_quality (
-    rule VARCHAR(40), severity VARCHAR(10), rows_flagged INT, share FLOAT, rows_in INT
+    [rule] VARCHAR(40), severity VARCHAR(10), rows_flagged INT, share FLOAT, rows_in INT
 );

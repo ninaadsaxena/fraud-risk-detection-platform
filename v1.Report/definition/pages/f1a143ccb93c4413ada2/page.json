@@ -1,0 +1,48 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
+  "name": "f1a143ccb93c4413ada2",
+  "displayName": "Alert Detail",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "abd70fd0a2a2410192ca",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_alerts"
+              }
+            },
+            "Property": "txn_id"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "e00cd12c11c740739983",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "6894cc0d020241ab8718",
+        "boundFilter": "abd70fd0a2a2410192ca",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_alerts"
+              }
+            },
+            "Property": "txn_id"
+          }
+        }
+      }
+    ],
+    "referenceScope": "CrossReport"
+  }
+}

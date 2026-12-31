@@ -1,0 +1,64 @@
+table _Measures
+	lineageTag: db116f41-fd30-4b03-a66a-2fe790fd8fb5
+
+	measure 'Total Transactions' = COUNTROWS(fact_transactions)
+		formatString: 0
+		lineageTag: 443fb0a6-2df5-4cc6-bdba-4eceef7409dc
+
+	measure 'Fraud Transactions' = CALCULATE(COUNTROWS(fact_transactions), fact_transactions[is_fraud] = 1)
+		formatString: 0
+		lineageTag: 4459da20-0018-453a-9df5-555592a21787
+
+	measure 'Fraud Rate' = DIVIDE([Fraud Transactions], [Total Transactions])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 3b60419f-91ee-400d-8380-b3caf1e8241e
+
+	measure 'Fraud Amount' = CALCULATE(SUM(fact_transactions[amount]), fact_transactions[is_fraud] = 1)
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: c6719107-1b5d-4234-bdb5-32994733f2f5
+
+	measure Alerts = COUNTROWS(fact_alerts)
+		formatString: 0
+		lineageTag: 46b5c819-f139-4dd4-bd2d-239437c8dae3
+
+	measure 'True Alerts' = CALCULATE(COUNTROWS(fact_alerts), fact_alerts[is_fraud] = 1)
+		formatString: 0
+		lineageTag: ab63a6fd-40c6-4a46-a7ee-5bd3d89ebc5a
+
+	measure 'Alert Precision' = DIVIDE([True Alerts], [Alerts])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: d3ca0fbf-cf15-4559-9705-dcfe7eb0d640
+
+	measure 'Caught Fraud Amount' = CALCULATE(SUM(fact_alerts[amount]), fact_alerts[is_fraud] = 1)
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 4b521118-a78c-4977-85fe-3d114546d72f
+
+	measure 'Test Recall' = MAX(model_metrics[recall_val])
+		lineageTag: 60c67a1f-f3eb-4040-9ad6-9cfff6569381
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Cost With Model' = MAX(model_metrics[total_cost])
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 55e25bfa-c572-46b1-8f53-8a954e0809a4
+
+	measure 'Cost Without Model' = MAX(model_metrics[cost_no_model])
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: a08236d1-d2fe-4238-93e1-40636e61970d
+
+	measure 'Cost Saving' = [Cost Without Model] - [Cost With Model]
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 8eb50322-ac22-4d00-ae1f-d845f4a8f42f
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

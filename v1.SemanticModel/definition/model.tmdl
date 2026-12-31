@@ -1,0 +1,27 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["fact_transactions","fact_alerts","dim_type","dim_time","threshold_metrics","segment_metrics","model_metrics","data_quality","_Measures"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table fact_transactions
+ref table fact_alerts
+ref table dim_type
+ref table dim_time
+ref table threshold_metrics
+ref table segment_metrics
+ref table model_metrics
+ref table data_quality
+ref table _Measures
+
+ref cultureInfo en-US
+

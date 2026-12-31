@@ -1,0 +1,125 @@
+table fact_transactions
+	lineageTag: 55438c40-0beb-4c32-a32c-6102a61058cc
+
+	column txn_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 9224b8ce-4903-4bad-a679-98687771f6a0
+		summarizeBy: none
+		sourceColumn: txn_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column step
+		dataType: int64
+		formatString: 0
+		lineageTag: dcc02154-874d-42d2-8998-9f2f0a45bf9c
+		summarizeBy: none
+		sourceColumn: step
+
+		annotation SummarizationSetBy = Automatic
+
+	column type_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 67e6283e-4b39-4467-93e2-a119ae540d7d
+		summarizeBy: none
+		sourceColumn: type_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount
+		dataType: double
+		lineageTag: 991c57c5-dcff-4ba1-92c9-70498b3465b2
+		summarizeBy: sum
+		sourceColumn: amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column orig_key
+		dataType: string
+		lineageTag: c397e7cf-3722-4661-bd78-0ae960b80092
+		summarizeBy: none
+		sourceColumn: orig_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column dest_key
+		dataType: string
+		lineageTag: 41155a08-3ba8-4df4-bc6c-81f98a765e23
+		summarizeBy: none
+		sourceColumn: dest_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column dest_is_merchant
+		dataType: int64
+		formatString: 0
+		lineageTag: aa20df07-cedf-4460-bade-b62d6cfcdb03
+		summarizeBy: sum
+		sourceColumn: dest_is_merchant
+
+		annotation SummarizationSetBy = Automatic
+
+	column oldbalance_orig
+		dataType: double
+		lineageTag: e5517309-0ace-47e1-8ce1-88cdcc539968
+		summarizeBy: sum
+		sourceColumn: oldbalance_orig
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column newbalance_orig
+		dataType: double
+		lineageTag: 55e873e8-b329-435f-987f-bce3e957872d
+		summarizeBy: sum
+		sourceColumn: newbalance_orig
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column oldbalance_dest
+		dataType: double
+		lineageTag: 60e3f930-4e4b-41b9-b8ae-770090e2c75d
+		summarizeBy: sum
+		sourceColumn: oldbalance_dest
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column newbalance_dest
+		dataType: double
+		lineageTag: c181a28d-d3de-4245-8bb4-0ba82972bce0
+		summarizeBy: sum
+		sourceColumn: newbalance_dest
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_fraud
+		dataType: int64
+		formatString: 0
+		lineageTag: 02a7620f-90d2-4fd4-94e6-1bb5749db86f
+		summarizeBy: sum
+		sourceColumn: is_fraud
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_transactions = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("127.0.0.1,1433", "frpdb"),
+				    dbo_fact_transactions = Source{[Schema="dbo",Item="fact_transactions"]}[Data]
+				in
+				    dbo_fact_transactions
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,129 @@
+table threshold_metrics
+	lineageTag: 4735d649-b2b1-4e9f-8e33-91cf3633d6f2
+
+	column threshold
+		dataType: double
+		lineageTag: 354febe7-54c6-4a48-b6d7-ef592507563a
+		summarizeBy: sum
+		sourceColumn: threshold
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column alerts
+		dataType: int64
+		formatString: 0
+		lineageTag: d6e7a5f4-4d15-4221-8c00-c901da20b912
+		summarizeBy: sum
+		sourceColumn: alerts
+
+		annotation SummarizationSetBy = Automatic
+
+	column tp
+		dataType: int64
+		formatString: 0
+		lineageTag: 69767ade-0a56-4486-9b7a-7ff0f46b85f3
+		summarizeBy: sum
+		sourceColumn: tp
+
+		annotation SummarizationSetBy = Automatic
+
+	column fp
+		dataType: int64
+		formatString: 0
+		lineageTag: 37b14f5d-f684-4214-97e2-449656686099
+		summarizeBy: sum
+		sourceColumn: fp
+
+		annotation SummarizationSetBy = Automatic
+
+	column fn
+		dataType: int64
+		formatString: 0
+		lineageTag: 80065d6f-8b11-4cba-9201-6f0936716705
+		summarizeBy: sum
+		sourceColumn: fn
+
+		annotation SummarizationSetBy = Automatic
+
+	column missed_fraud_amount
+		dataType: double
+		lineageTag: 101e86da-abde-47c4-b116-e54bc365a7b9
+		summarizeBy: sum
+		sourceColumn: missed_fraud_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column caught_fraud_amount
+		dataType: double
+		lineageTag: c5b5edc1-595e-4212-857d-b640d40cc404
+		summarizeBy: sum
+		sourceColumn: caught_fraud_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column review_cost
+		dataType: double
+		lineageTag: a9ecc88a-d491-46cd-922b-f49b23d52f89
+		summarizeBy: sum
+		sourceColumn: review_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_cost
+		dataType: double
+		lineageTag: 39bc0cd4-3b2e-425b-bdad-bcc723a2d98d
+		summarizeBy: sum
+		sourceColumn: total_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column precision_val
+		dataType: double
+		lineageTag: 2cbcba04-b925-4887-986f-c92dc431040e
+		summarizeBy: sum
+		sourceColumn: precision_val
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column recall_val
+		dataType: double
+		lineageTag: 03a97ee7-3896-43c0-bee4-6309a57f64d3
+		summarizeBy: sum
+		sourceColumn: recall_val
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_chosen
+		dataType: int64
+		formatString: 0
+		lineageTag: f555572c-346a-405d-bf6b-b552c9669777
+		summarizeBy: sum
+		sourceColumn: is_chosen
+
+		annotation SummarizationSetBy = Automatic
+
+	partition threshold_metrics = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("127.0.0.1,1433", "frpdb"),
+				    dbo_threshold_metrics = Source{[Schema="dbo",Item="threshold_metrics"]}[Data]
+				in
+				    dbo_threshold_metrics
+
+	annotation PBI_ResultType = Table
+
