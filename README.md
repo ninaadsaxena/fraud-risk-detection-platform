@@ -61,12 +61,12 @@ python -m frp.run_all --feature-set full --upload     # comparison only; do NOT 
 - **Segment metrics, not fairness claims**: PaySim has no demographic fields, so this checks performance by type, amount band and time of day only.
 
 ## Results
-| Feature set | PR-AUC | Precision @ threshold | Recall @ threshold | Cost with model | Cost without model |
-|---|---|---|---|---|---|
-| strict / conservative (headline) | 0.229 | 0.032 | 0.857 | $104,014,914 | $6,323,046,615 |
-| full (leaky, comparison only) | 0.746 | 0.762 | 0.966 | $649,138,742 | $6,323,046,615 |
+| Feature set | PR-AUC | Precision @ threshold | Recall @ threshold | Alerts | Cost with model | Cost (review none) | Cost (review all, unfeasible) |
+|---|---|---|---|---|---|---|---|
+| strict / conservative (headline) | 0.229 | 0.060 | 0.736 | 49,325 | $330,222,138 | $6,323,046,615 | $9,186,170 |
+| full (leaky, comparison only) | 0.746 | 0.762 | 0.966 | 5,078 | $649,138,742 | $6,323,046,615 | $9,186,170 |
 
-> **Run details:** 6,362,620 rows ingested (0 rejected); time-based split — train 4,463,587 / val 980,416 / test 918,617; 4,006 frauds in test set; `strict` threshold = 0.02 (cost-optimised on val, ROC-AUC = 0.945, 50,000 alerts); `full` threshold = 0.34 (ROC-AUC = 0.971, 5,078 alerts).
+> **Run details:** 6,362,620 rows ingested (0 rejected); time-based split — train 4,463,587 / val 980,416 / test 918,617; 4,006 frauds in test set; `strict` threshold = 0.96 under a 5% analyst-capacity cap (`MAX_ALERT_RATE=0.05`, ROC-AUC = 0.945, 49,325 alerts, all 49,325 explained); `full` threshold = 0.34 (ROC-AUC = 0.971, 5,078 alerts). At `REVIEW_COST=$10` vs ~$1.58M average PaySim fraud, an unconstrained cost-minimiser would review all 918,617 transactions ($9.19M), which is operationally impossible for a human triage team — `MAX_ALERT_RATE=0.05` models realistic review capacity.
 >
 > **Local Azure emulation:** Storage upload (`azure-storage-blob`) and T-SQL serving (`9` tables + `2` views, `918,617` test-period transactions) were verified locally at $0 using [docker-compose.yml](docker-compose.yml) (Floci AZ + SQL Server 2022). See [docs/azure_setup.md](docs/azure_setup.md).
 

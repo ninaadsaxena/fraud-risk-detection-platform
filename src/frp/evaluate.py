@@ -62,10 +62,13 @@ def run() -> dict:
     # ---- headline metrics
     at = alert_cost(y, d["amount"].values, p >= thr, rc)
     base = alert_cost(y, d["amount"].values, np.zeros_like(y), rc)
+    review_all = alert_cost(y, d["amount"].values, np.ones_like(y), rc)
     metrics = {
         "feature_set": meta["feature_set"],
         "test_rows": int(len(d)),
         "test_fraud": int(y.sum()),
+        "alerts": int(at["alerts"]),
+        "alerts_explained": 0,  # populated below after SHAP cap
         "pr_auc": float(average_precision_score(y, p)) if y.sum() else np.nan,
         "roc_auc": float(roc_auc_score(y, p)) if 0 < y.sum() < len(y) else np.nan,
         "threshold": thr,
@@ -73,13 +76,14 @@ def run() -> dict:
         "recall_val": at["tp"] / y.sum() if y.sum() else np.nan,
         "total_cost": at["total_cost"],
         "cost_no_model": base["total_cost"],
+        "cost_review_all": review_all["total_cost"],
         "test_start_step": meta["test_start_step"],
         "trained_at": meta["trained_at"],
     }
 
     # ---- threshold grid (for the Power BI "model performance" page)
     rows = []
-    for t in np.round(np.linspace(0.02, 0.98, 49), 3):
+    for t in np.round(np.linspace(0.00, 0.98, 50), 2):
         c = alert_cost(y, d["amount"].values, p >= t, rc)
         rows.append({
             "threshold": float(t), **c,
@@ -141,13 +145,14 @@ def run() -> dict:
     })
 
     out = config.GOLD_DIR
+    metrics["alerts_explained"] = int(len(alerts))
     alerts.to_parquet(out / "fact_alerts.parquet", index=False)
     threshold_metrics.to_parquet(out / "threshold_metrics.parquet", index=False)
     segment_metrics.to_parquet(out / "segment_metrics.parquet", index=False)
     pd.DataFrame([metrics]).to_parquet(out / "model_metrics.parquet", index=False)
     (config.MODELS_DIR / "test_metrics.json").write_text(json.dumps(metrics, indent=2, default=float))
     print(f"[evaluate] PR-AUC={metrics['pr_auc']:.3f} precision={metrics['precision_val']:.3f} "
-          f"recall={metrics['recall_val']:.3f} alerts={len(alerts):,}")
+          f"recall={metrics['recall_val']:.3f} alerts={at['alerts']:,} (explained={len(alerts):,})")
     return metrics
 
 

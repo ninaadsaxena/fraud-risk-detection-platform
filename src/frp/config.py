@@ -20,6 +20,7 @@ for _d in (RAW_DIR, CURATED_DIR, GOLD_DIR, MODELS_DIR, FIGURES_DIR):
 
 HASH_SALT = os.getenv("HASH_SALT", "change-me")
 REVIEW_COST = float(os.getenv("REVIEW_COST", "10"))
+MAX_ALERT_RATE = float(os.getenv("MAX_ALERT_RATE", "0.05"))
 RANDOM_STATE = 42
 
 

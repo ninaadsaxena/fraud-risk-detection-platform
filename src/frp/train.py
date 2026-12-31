@@ -39,28 +39,41 @@ def run(feature_set: str = "strict") -> dict:
     y_val = y[va].values
 
     best = None
-    for thr in np.linspace(0.02, 0.98, 97):
-        c = alert_cost(y_val, amt_val, p_val >= thr, config.REVIEW_COST)
+    best_feasible = None
+    for thr in np.round(np.linspace(0.00, 0.99, 100), 2):
+        flagged = p_val >= thr
+        c = alert_cost(y_val, amt_val, flagged, config.REVIEW_COST)
+        rate = float(flagged.mean())
+        cand = (float(thr), c, rate)
         if best is None or c["total_cost"] < best[1]["total_cost"]:
-            best = (float(thr), c)
-    thr, cost = best
+            best = cand
+        if rate <= config.MAX_ALERT_RATE and (
+            best_feasible is None or c["total_cost"] < best_feasible[1]["total_cost"]
+        ):
+            best_feasible = cand
+
+    thr, cost, val_alert_rate = best_feasible if best_feasible is not None else best
     baseline = alert_cost(y_val, amt_val, np.zeros_like(y_val), config.REVIEW_COST)["total_cost"]
+    review_all = alert_cost(y_val, amt_val, np.ones_like(y_val), config.REVIEW_COST)["total_cost"]
 
     meta = {
         "feature_set": feature_set,
         "features": list(X.columns),
         "threshold": thr,
         "review_cost": config.REVIEW_COST,
+        "max_alert_rate": config.MAX_ALERT_RATE,
+        "val_alert_rate": val_alert_rate,
         "val_pr_auc": float(average_precision_score(y_val, p_val)),
         "val_cost_at_threshold": cost["total_cost"],
         "val_cost_no_model": baseline,
+        "val_cost_review_all": review_all,
         "test_start_step": cuts["val_max_step"],
         **cuts,
         "trained_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
     joblib.dump(model, config.MODELS_DIR / "model.joblib")
     (config.MODELS_DIR / "train_meta.json").write_text(json.dumps(meta, indent=2))
-    print(f"[train] threshold={thr:.2f} val PR-AUC={meta['val_pr_auc']:.3f}")
+    print(f"[train] threshold={thr:.2f} val_alert_rate={val_alert_rate:.3f} val PR-AUC={meta['val_pr_auc']:.3f}")
     return meta
 
 
